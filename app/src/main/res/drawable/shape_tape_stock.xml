@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Capa base de la cinta (negro profundo) -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#0A0A0A" />
+        </shape>
+    </item>
+    <!-- Efecto de espiral/textura de capas de cinta -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="50dp"
+                android:startColor="#1A1A1A"
+                android:centerColor="#0A0A0A"
+                android:endColor="#151515" />
+            <stroke android:width="0.5dp" android:color="#1F1F1F" />
+        </shape>
+    </item>
+    <!-- Brillo sutil circular -->
+    <item android:top="2dp" android:left="2dp" android:right="2dp" android:bottom="2dp">
+        <shape android:shape="oval">
+            <stroke android:width="1dp" android:color="#0DFFFFFF" android:dashWidth="2dp" android:dashGap="4dp" />
+        </shape>
+    </item>
+</layer-list>

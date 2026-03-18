@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Borde exterior oscuro (el hueco del LED) -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#1A0000" />
+            <stroke android:width="1dp" android:color="#333333" />
+        </shape>
+    </item>
+
+    <!-- Cuerpo del LED con degradado para efecto lente -->
+    <item android:top="1dp" android:left="1dp" android:right="1dp" android:bottom="1dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="10dp"
+                android:startColor="#FF4444"
+                android:centerColor="#CC0000"
+                android:endColor="#880000" />
+        </shape>
+    </item>
+
+    <!-- Reflejo de luz superior (brillo del cristal) -->
+    <item android:top="2dp" android:left="2dp" android:right="5dp" android:bottom="5dp">
+        <shape android:shape="oval">
+            <solid android:color="#AAFFFFFF" />
+        </shape>
+    </item>
+</layer-list>

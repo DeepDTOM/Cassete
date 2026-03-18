@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    tools:context=".MainActivity">
+
+    <!-- Fondo Efecto Metal Cepillado -->
+    <View
+        android:id="@+id/deck_faceplate"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_brushed_metal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Tornillos del Chasis Exterior (Solo inferiores) -->
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_margin="12dp"
+        android:src="@drawable/ic_screw"
+        android:alpha="0.6"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_margin="12dp"
+        android:src="@drawable/ic_screw"
+        android:alpha="0.6"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Marco exterior del Reproductor -->
+    <View
+        android:id="@+id/deck_frame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_deck_frame" />
+
+    <!-- LED Rojo de Encendido -->
+    <View
+        android:id="@+id/power_led"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="60dp"
+        android:background="@drawable/led_red"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="POWER"
+        android:textColor="#FF0000"
+        android:textSize="8sp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/power_led"
+        app:layout_constraintStart_toStartOf="@id/power_led"
+        app:layout_constraintEnd_toEndOf="@id/power_led" />
+
+    <!-- Cassette Container -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cassette_container"
+        android:layout_width="0dp"
+        android:layout_height="210dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        app:cardBackgroundColor="#2A2A2A"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="20dp"
+        app:layout_constraintBottom_toTopOf="@+id/display_panel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintWidth_max="400dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="8dp"
+            android:background="@drawable/bg_cassette_body_gradient">
+
+            <!-- Tornillos en las esquinas del propio casete (Solo inferiores) -->
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_screw" android:alpha="0.5" android:layout_margin="4dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_screw" android:alpha="0.5" android:layout_margin="4dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+            <View
+                android:id="@+id/label_bg"
+                android:layout_width="0dp"
+                android:layout_height="140dp"
+                android:layout_margin="8dp"
+                android:background="#CCCCCC"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Pegatina Retro Cyberpunk -->
+            <TextView
+                android:id="@+id/sticker_cyberpunk"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CYPHERPUNK"
+                android:textColor="#000000"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_sticker_cyberpunk"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:rotation="-15"
+                app:layout_constraintBottom_toBottomOf="@id/label_bg"
+                app:layout_constraintEnd_toEndOf="@id/label_bg"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tv_track_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="12dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="SONY | UX-S 90"
+                android:textColor="#B71C1C"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="@id/label_bg"
+                app:layout_constraintStart_toStartOf="@id/label_bg"
+                app:layout_constraintTop_toTopOf="@id/label_bg" />
+
+            <!-- Bisel exterior para dar profundidad al hueco -->
+            <View
+                android:id="@+id/bezel_window"
+                android:layout_width="206dp"
+                android:layout_height="86dp"
+                android:background="@drawable/bg_window_bezel"
+                app:layout_constraintBottom_toBottomOf="@id/label_bg"
+                app:layout_constraintEnd_toEndOf="@id/label_bg"
+                app:layout_constraintStart_toStartOf="@id/label_bg"
+                app:layout_constraintTop_toTopOf="@id/label_bg" />
+
+            <!-- CONTENEDOR DE LA VENTANA -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/tape_window_container"
+                android:layout_width="200dp"
+                android:layout_height="80dp"
+                app:cardBackgroundColor="#000000"
+                app:cardCornerRadius="2dp"
+                app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="false"
+                app:layout_constraintBottom_toBottomOf="@id/bezel_window"
+                app:layout_constraintEnd_toEndOf="@id/bezel_window"
+                app:layout_constraintStart_toStartOf="@id/bezel_window"
+                app:layout_constraintTop_toTopOf="@id/bezel_window">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <!-- Paquetes de cinta dinámicos -->
+                    <View
+                        android:id="@+id/tape_stock_left"
+                        android:layout_width="110dp"
+                        android:layout_height="110dp"
+                        android:background="@drawable/shape_tape_stock"
+                        app:layout_constraintBottom_toBottomOf="@id/reel_left"
+                        app:layout_constraintEnd_toEndOf="@id/reel_left"
+                        app:layout_constraintStart_toStartOf="@id/reel_left"
+                        app:layout_constraintTop_toTopOf="@id/reel_left" />
+
+                    <View
+                        android:id="@+id/tape_stock_right"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/shape_tape_stock"
+                        app:layout_constraintBottom_toBottomOf="@id/reel_right"
+                        app:layout_constraintEnd_toEndOf="@id/reel_right"
+                        app:layout_constraintStart_toStartOf="@id/reel_right"
+                        app:layout_constraintTop_toTopOf="@id/reel_right" />
+
+                    <!-- Carretes -->
+                    <ImageView
+                        android:id="@+id/reel_left"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_marginStart="15dp"
+                        android:src="@drawable/ic_reel"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/reel_right"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_marginEnd="15dp"
+                        android:src="@drawable/ic_reel"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <!-- Reflejo de cristal -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_glass_reflection" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Pantalla Digital -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/display_panel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="#051005"
+        app:cardCornerRadius="4dp"
+        app:cardElevation="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/controls_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cassette_container"
+        app:layout_constraintWidth_max="350dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/tv_digital_display"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="marquee"
+                android:fontFamily="monospace"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:singleLine="true"
+                android:text="INSERT CASSETTE"
+                android:textColor="#33FF33"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/tv_timer"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_timer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="00:00"
+                android:textColor="#33FF33"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <SeekBar
+                android:id="@+id/seek_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:progressDrawable="@android:drawable/progress_horizontal"
+                android:thumbTint="#33FF33"
+                app:layout_constraintTop_toBottomOf="@id/tv_digital_display" />
+
+            <LinearLayout
+                android:id="@+id/vu_meter"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:weightSum="20"
+                app:layout_constraintTop_toBottomOf="@id/seek_bar">
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#113311"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#225511"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#225511"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#555511"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#552211"/>
+                <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1dp" android:background="#551111"/>
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Controles -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/controls_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="#1E1E1E"
+        android:padding="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/tv_footer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/display_panel">
+
+        <androidx.constraintlayout.helper.widget.Flow
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="btn_eject,btn_rew,btn_play,btn_stop,btn_ff"
+            app:flow_wrapMode="aligned"
+            app:flow_horizontalGap="8dp"
+            app:flow_verticalGap="8dp"
+            app:flow_maxElementsWrap="5"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <android.widget.Button
+            android:id="@+id/btn_eject"
+            android:layout_width="60dp"
+            android:layout_height="45dp"
+            android:background="@drawable/button_retro_bg"
+            android:text="⏏"
+            android:textColor="#E0E0E0"
+            android:textSize="16sp" />
+
+        <android.widget.Button
+            android:id="@+id/btn_rew"
+            android:layout_width="60dp"
+            android:layout_height="45dp"
+            android:background="@drawable/button_retro_bg"
+            android:text="|◀◀"
+            android:textColor="#E0E0E0"
+            android:textSize="12sp" />
+
+        <android.widget.Button
+            android:id="@+id/btn_play"
+            android:layout_width="80dp"
+            android:layout_height="45dp"
+            android:background="@drawable/button_retro_bg"
+            android:text="▶ PLAY"
+            android:textColor="#4CAF50"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <android.widget.Button
+            android:id="@+id/btn_stop"
+            android:layout_width="70dp"
+            android:layout_height="45dp"
+            android:background="@drawable/button_retro_bg"
+            android:text="■ STOP"
+            android:textColor="#F44336"
+            android:textSize="12sp" />
+
+        <android.widget.Button
+            android:id="@+id/btn_ff"
+            android:layout_width="60dp"
+            android:layout_height="45dp"
+            android:background="@drawable/button_retro_bg"
+            android:text="▶▶|"
+            android:textColor="#E0E0E0"
+            android:textSize="12sp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/tv_footer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:letterSpacing="0.2"
+        android:text="TC-WE475 STEREO DECK"
+        android:textColor="#555555"
+        android:textSize="10sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/controls_container" />
+
+    <!-- Capa Cyberpunk: Scanlines -->
+    <View
+        android:id="@+id/cyberpunk_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_scanlines"
+        android:alpha="0.2"
+        android:visibility="visible"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

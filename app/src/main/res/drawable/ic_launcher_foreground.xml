@@ -1,0 +1,47 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Cuerpo principal del Casete (Mucho más grande para llenar el icono) -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M8,22h92c3.3,0 6,2.7 6,6v52c0,3.3 -2.7,6 -6,6h-92c-3.3,0 -6,-2.7 -6,-6v-52c0,-3.3 2.7,-6 6,-6z" />
+
+    <!-- Parte inferior reforzada -->
+    <path
+        android:fillColor="#252525"
+        android:pathData="M14,72h80v12c0,2.2 -1.8,4 -4,4h-72c-2.2,0 -4,-1.8 -4,-4z" />
+
+    <!-- Ventana Central expandida -->
+    <path
+        android:fillColor="#333333"
+        android:pathData="M24,36h60v32h-60z" />
+
+    <!-- Carretes Dorados Grandes -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M40,52m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M68,52m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
+
+    <!-- Centros de los carretes -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M40,52m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M68,52m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+
+    <!-- Tornillos más visibles -->
+    <path android:fillColor="#444444" android:pathData="M14,28m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+    <path android:fillColor="#444444" android:pathData="M94,28m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+
+    <!-- Marca roja Sony Style más grande -->
+    <path
+        android:fillColor="#FF0000"
+        android:pathData="M14,26h20v4h-20z" />
+
+</vector>

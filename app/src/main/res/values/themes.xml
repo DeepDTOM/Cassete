@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Cassete" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Color de la barra de estado (negro como la pletina) -->
+        <item name="android:statusBarColor">#121212</item>
+        <!-- Forzar iconos claros (blanco) para que resalten en el fondo oscuro -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.Cassete" parent="Base.Theme.Cassete" />
+</resources>
